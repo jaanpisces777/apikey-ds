@@ -1,1 +1,243 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Playlist Downloader — Requirements</title>
+  <style>
+    :root {
+      --bg: #0f1220;
+      --panel: #171a2b;
+      --text: #e6e8f0;
+      --muted: #9aa0b4;
+      --accent: #ff4d4d;
+      --accent-2: #4da6ff;
+      --code-bg: #0b0d17;
+      --border: #262a40;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #1b2140 0%, var(--bg) 60%) no-repeat;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 16px 80px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 40px; }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 8px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    header p { color: var(--muted); margin: 0; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 6px 0; }
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      color: #ffd479;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #c8d0e7;
+      margin: 12px 0 0;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(77,166,255,0.15);
+      color: var(--accent-2);
+      border: 1px solid rgba(77,166,255,0.35);
+      margin-left: 8px;
+    }
+    .warn {
+      border-left: 4px solid var(--accent);
+      background: rgba(255,77,77,0.08);
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: #ffb3b3;
+      font-size: 0.92rem;
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .mini {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .mini strong { display: block; margin-bottom: 4px; }
+    .mini span { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>YouTube Playlist Downloader</h1>
+      <p>Requirements &amp; setup guide for the Python script</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="num">1</span> System Requirements</h2>
+      <div class="grid">
+        <div class="mini">
+          <strong>Python</strong>
+          <span>Python 2.7 (script uses <code>urllib2</code> and <code>raw_input</code>)</span>
+        </div>
+        <div class="mini">
+          <strong>pip</strong>
+          <span>For installing the single third-party dependency</span>
+        </div>
+        <div class="mini">
+          <strong>Internet</strong>
+          <span>Needed to fetch the playlist page and download videos</span>
+        </div>
+        <div class="mini">
+          <strong>Disk space</strong>
+          <span>Enough room for the MP4 files (hundreds of MB per video)</span>
+        </div>
+      </div>
+      <div class="warn">
+        <strong>Note:</strong> This script targets Python 2. On Python 3 you must replace
+        <code>urllib2.urlopen</code> with <code>urllib.request.urlopen</code> and
+        <code>raw_input</code> with <code>input</code>.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> Python Packages</h2>
+      <table>
+        <thead>
+          <tr><th>Package</th><th>Version</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>pytube</code></td>
+            <td>latest compatible with Py2</td>
+            <td>Fetching and downloading YouTube streams</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>pip install pytube</pre>
+      <p style="color:var(--muted); font-size:0.9rem; margin-top:12px;">
+        The script uses <code>pytube.YouTube</code> and
+        <code>streams.filter(file_extension='mp4').order_by('res').last()</code>.
+        Very new pytube releases may have changed this API — pin an older version if needed.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span> Usage</h2>
+      <pre>python download_playlist.py [-h] [-p PLAYLISTURL] [-d DESTINATION]</pre>
+      <table>
+        <thead>
+          <tr><th>Flag</th><th>Default</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>-p, --playlisturl</code></td>
+            <td>CS294 playlist URL</td>
+            <td>URL of the YouTube playlist to download</td>
+          </tr>
+          <tr>
+            <td><code>-d, --destination</code></td>
+            <td>current directory</td>
+            <td>Existing directory where MP4 files are saved</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted); font-size:0.9rem; margin-top:12px;">
+        The destination directory must already exist. Already-downloaded files
+        (matched by filename) are skipped automatically. You'll be asked for
+        confirmation before downloading begins.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">4</span> Quick Start</h2>
+      <pre># 1. Install dependency
+pip install pytube
+
+# 2. Run with defaults (downloads the CS294 playlist into current dir)
+python download_playlist.py
+
+# 3. Or specify playlist and destination
+python download_playlist.py -p "https://www.youtube.com/playlist?list=..." -d ./videos</pre>
+    </section>
+
+    <footer>
+      Requirements page for the YouTube playlist downloader script.
+    </footer>
+  </div>
+</body>
+</html>
